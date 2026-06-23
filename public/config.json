@@ -1,0 +1,110 @@
+{
+  "workflowApiVersion": "1.1",
+  "metaData": {
+    "icon": "images/icon.svg",
+    "category": "message",
+    "isConfigured": false
+  },
+  "type": "REST",
+  "lang": {
+    "en-US": {
+      "name": "Clerk SMS",
+      "description": "Send an SMS message via Clerk.chat"
+    }
+  },
+  "key": "YOUR_CUSTOM_ACTIVITY_UNIQUE_KEY",
+  "arguments": {
+    "execute": {
+      "inArguments": [
+        {
+          "phone": "",
+          "body": "",
+          "sender": ""
+        }
+      ],
+      "outArguments": [],
+      "url": "https://<your-app-domain>.vercel.app/api/execute",
+      "verb": "POST",
+      "body": "",
+      "header": "",
+      "format": "json",
+      "useJwt": false,
+      "timeout": 30000
+    }
+  },
+  "configurationArguments": {
+    "applicationExtensionKey": "YOUR_CUSTOM_ACTIVITY_UNIQUE_KEY",
+    "save": {
+      "url": "https://<your-app-domain>.vercel.app/api/save",
+      "verb": "POST",
+      "body": "",
+      "header": "",
+      "format": "json",
+      "useJwt": false
+    },
+    "publish": {
+      "url": "https://<your-app-domain>.vercel.app/api/publish",
+      "verb": "POST",
+      "body": "",
+      "header": "",
+      "format": "json",
+      "useJwt": false
+    },
+    "validate": {
+      "url": "https://<your-app-domain>.vercel.app/api/validate",
+      "verb": "POST",
+      "body": "",
+      "header": "",
+      "format": "json",
+      "useJwt": false
+    },
+    "stop": {
+      "url": "https://<your-app-domain>.vercel.app/api/stop",
+      "verb": "POST",
+      "body": "",
+      "header": "",
+      "format": "json",
+      "useJwt": false
+    }
+  },
+  "userInterfaces": {
+    "configModal": {
+      "height": 520,
+      "width": 600,
+      "url": "https://<your-app-domain>.vercel.app/index.html"
+    }
+  },
+  "schema": {
+    "arguments": {
+      "execute": {
+        "inArguments": [
+          {
+            "phone": {
+              "dataType": "Text",
+              "isNullable": false,
+              "direction": "in",
+              "access": "visible"
+            }
+          },
+          {
+            "body": {
+              "dataType": "Text",
+              "isNullable": false,
+              "direction": "in",
+              "access": "visible"
+            }
+          },
+          {
+            "sender": {
+              "dataType": "Text",
+              "isNullable": true,
+              "direction": "in",
+              "access": "visible"
+            }
+          }
+        ],
+        "outArguments": []
+      }
+    }
+  }
+}

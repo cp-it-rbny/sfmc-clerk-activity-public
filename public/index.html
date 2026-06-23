@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clerk SMS — Configuration</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <img src="/images/icon.svg" alt="Clerk SMS" class="logo" />
+            <div>
+                <h1>Clerk SMS</h1>
+                <p class="subtitle">Configure your SMS message via Clerk.chat</p>
+            </div>
+        </div>
+
+        <!-- Configuration Form -->
+        <form id="activity-form" autocomplete="off">
+            <div class="form-group">
+                <label for="sender">Sender Number</label>
+                <input type="text" id="sender" placeholder="+19876543210" />
+                <span class="help-text">
+                    Your Clerk Chat phone number in E.164 format (e.g. <code>+1415456789</code>).
+                    Leave blank to use the server default.
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Recipient Phone Field</label>
+                <input type="text" id="phone" placeholder="{{Event.DataExtensionName.Phone}}" />
+                <span class="help-text">
+                    Enter the Journey data binding expression for the contact's phone
+                    number.&nbsp; Format:
+                    <code>{{Event.&lt;EventDefinitionKey&gt;.&lt;FieldName&gt;}}</code>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="body">Message Body</label>
+                <textarea id="body" rows="4"
+                    placeholder="Hi {{Event.DataExtensionName.FirstName}}, your appointment is confirmed."></textarea>
+                <span class="help-text">
+                    Write your SMS text. Use data binding expressions like
+                    <code>{{Event.&lt;Key&gt;.&lt;Field&gt;}}</code> for personalization.
+                </span>
+            </div>
+        </form>
+    </div>
+
+    <!-- Postmonger SDK (SFMC Journey Builder communication) -->
+    <script src="/postmonger.js"></script>
+    <!-- Custom Activity logic -->
+    <script src="/customActivity.js"></script>
+</body>
+
+</html>

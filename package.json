@@ -1,0 +1,12 @@
+{
+  "name": "sfmc-clerk-activity",
+  "version": "1.0.0",
+  "description": "SFMC Journey Builder Custom Activity for Clerk.chat SMS",
+  "private": true,
+  "engines": {
+    "node": "20.x"
+  },
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}
